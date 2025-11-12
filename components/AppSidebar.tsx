@@ -1,10 +1,21 @@
 import React from "react";
-import { Home, Search, Inbox, Calendar, Settings, User2, ChevronUp } from "lucide-react";
+import {
+  Home,
+  Search,
+  Inbox,
+  Calendar,
+  Settings,
+  User2,
+  ChevronUp,
+  Plus,
+  Projector,
+} from "lucide-react";
 import {
   Sidebar,
   SidebarContent,
   SidebarFooter,
   SidebarGroup,
+  SidebarGroupAction,
   SidebarGroupContent,
   SidebarGroupLabel,
   SidebarHeader,
@@ -38,8 +49,8 @@ const items = [
 
 const AppSidebar = () => {
   return (
-    <Sidebar>
-      <SidebarHeader>
+    <Sidebar collapsible="icon">
+      <SidebarHeader className="py-4">
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton asChild>
@@ -51,7 +62,7 @@ const AppSidebar = () => {
           </SidebarMenuItem>
         </SidebarMenu>
       </SidebarHeader>
-      <SidebarSeparator/>
+      <SidebarSeparator />
       <SidebarContent>
         <SidebarGroup>
           <SidebarGroupLabel>Application</SidebarGroupLabel>
@@ -70,19 +81,40 @@ const AppSidebar = () => {
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
+        <SidebarGroup>
+          <SidebarGroupLabel>Projects</SidebarGroupLabel>
+          <SidebarGroupAction title="Add Project">
+            <Plus /> <span className="sr-only">Add Project</span>
+          </SidebarGroupAction>
+          <SidebarMenu>
+            <SidebarMenuItem>
+              <SidebarMenuButton asChild>
+                <Link href="/"><Projector/>See all projects</Link>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+             <SidebarMenuItem>
+              <SidebarMenuButton asChild>
+                <Link href="/"><Plus/>Add project</Link>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          </SidebarMenu>
+        </SidebarGroup>
       </SidebarContent>
       <SidebarFooter>
         <SidebarMenu>
           <SidebarMenuItem>
             <DropdownMenu>
-              <DropdownMenuTrigger asChild><SidebarMenuButton className="justify-center items-center"><User2/>John Doe<ChevronUp/>
-                </SidebarMenuButton></DropdownMenuTrigger>
+              <DropdownMenuTrigger asChild>
+                <SidebarMenuButton className="justify-center items-center">
+                  <User2 />
+                  John Doe
+                  <ChevronUp />
+                </SidebarMenuButton>
+              </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
-               
                 <DropdownMenuItem>Account</DropdownMenuItem>
                 <DropdownMenuItem>Settings</DropdownMenuItem>
                 <DropdownMenuItem>Sign Out</DropdownMenuItem>
-             
               </DropdownMenuContent>
             </DropdownMenu>
           </SidebarMenuItem>
