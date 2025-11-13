@@ -95,10 +95,10 @@ const CardList = ({ title }: { title: string }) => {
 
   return (
     <div className="text-lg font-medium mb-6">
-      <h1>{title}</h1>
+      <h1 className="mb-6">{title}</h1>
       <div className="flex flex-col gap-2">
         {list.map((item) => (
-          <Card key={item.id} className="flex-row items-center justify-between gap-4 p-0">
+          <Card key={item.id} className="flex-row items-center justify-between gap-4 p-2 ">
             <div className="rounded-sm w-12 h-12 relative overflow-hidden">
               <Image
                 src={item.image}
@@ -107,12 +107,12 @@ const CardList = ({ title }: { title: string }) => {
                 className="object-cover "
               />
             </div>
-            <CardContent className="flex-row ">
-              <CardTitle className="text-sm font-medium ">{item.title}
+            <CardContent className="flex-row flex-1 p-2">
+              <CardTitle className="text-sm font-medium  ">{item.title}
              </CardTitle>
              <Badge variant="secondary">{item.badge}</Badge>
             </CardContent>
-            <CardFooter className="text-sm"> {item.count/1000}K</CardFooter>
+            <CardFooter className="text-sm p-0"> {item.count/1000}K</CardFooter>
             
           </Card>
         ))}

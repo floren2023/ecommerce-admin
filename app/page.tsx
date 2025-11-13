@@ -3,6 +3,7 @@ import AppChart from "@/components/AppChart";
 import AppLineChart from "@/components/AppLineChart";
 import AppPieChart from "@/components/AppPieChart";
 import CardList from "@/components/CardList";
+import TodoList from "@/components/TodoList";
 import Image from "next/image";
 
 
@@ -13,9 +14,9 @@ export default function Home() {
       <div className="bg-primary-foreground p-4 rounded-lg"><CardList title="Latest Transactions"/></div>
 
       <div className="bg-primary-foreground p-4 rounded-lg"><AppPieChart/></div>
-            <div className="bg-primary-foreground p-4 rounded-lg"><CardList title="Popular Content"/></div>
+            <div className="bg-primary-foreground p-4 rounded-lg"><TodoList/></div>
       <div className="bg-primary-foreground p-4 lg:col-span-2 md:col-span-1 2xl:col-span-2 rounded-lg"><AppAreaChart/></div>
-       <div className="bg-primary-foreground p-4 rounded-lg">Test</div>
+       <div className="bg-primary-foreground p-4 rounded-lg"><CardList title="Popular Content"/></div>
          
     </div>
   );
